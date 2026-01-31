@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW S1000RR à Venda | Portfólio</title>
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+
+    body{
+      background:#f2f2f2;
+      color:#222;
+      transition: background .6s ease;
+    }
+
+    header{
+      background:#000;
+      color:#fff;
+      text-align:center;
+      padding:28px 18px;
+      transition: background .6s ease;
+    }
+
+    header h1{ font-size:2.15rem; }
+    header p{ margin-top:8px; opacity:.9; line-height: 1.4; }
+
+    .container{
+      max-width: 1600px;
+      margin: 22px auto 28px;
+      padding: 0 18px;
+    }
+
+    /* ===== TOP BAR (CONTATOS) ===== */
+    .topbar{
+      margin: 18px auto 0;
+      max-width: 1600px;
+      padding: 0 18px;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chip{
+      background:#fff;
+      border:2px solid #000;
+      border-radius: 999px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+      font-weight: 800;
+      font-size: .95rem;
+      display:flex;
+      gap: 8px;
+      align-items:center;
+    }
+
+    .chip a{
+      color:#000;
+      text-decoration: none;
+      font-weight: 900;
+    }
+    .chip a:hover{ text-decoration: underline; }
+
+    /* ===== LAYOUT COM LATERAIS ===== */
+    .layout{
+      display:grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap:18px;
+      align-items:start;
+      margin-top: 16px;
+    }
+
+    /* ===== LATERAL: 2 IMAGENS LADO A LADO ===== */
+    .side{
+      position: sticky;
+      top: 14px;
+      height: calc(100vh - 28px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .side .side-card{
+      border-radius:16px;
+      overflow:hidden;
+      border:3px solid #000;
+      background:#fff;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+    }
+
+    .side img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1);
+      transition: transform .35s ease;
+    }
+
+    .side .side-card:hover img{
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 1200px){
+      .layout{ grid-template-columns: 1fr; }
+      .side{ display:none; }
+    }
+
+    /* ===== CARROSSEL ===== */
+    .carousel{
+      position: relative;
+      display:grid;
+      place-items:center;
+    }
+
+    .viewport{
+      width:100%;
+      overflow:hidden;
+      border-radius:18px;
+    }
+
+    .track{
+      display:flex;
+      transition: transform .45s ease;
+      will-change: transform;
+    }
+
+    /* ===== CARD GRANDE ===== */
+    .card{
+      --tema:#111;
+      min-width:100%;
+      background:#fff;
+      border:4px solid var(--tema);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%;
+      height:10px;
+      background: var(--tema);
+      z-index:2;
+    }
+
+    .media{
+      height:420px;
+      overflow:hidden;
+      border-bottom:4px solid var(--tema);
+      background:#eaeaea;
+    }
+
+    .media img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+      transform: scale(1);
+      transition: transform .6s ease;
+    }
+    .card:hover .media img{ transform: scale(1.07); }
+
+    .content{
+      padding:18px;
+    }
+
+    .topline{
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items:flex-start;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .content h2{
+      font-size:1.6rem;
+      margin-bottom: 6px;
+    }
+
+    /* ===== PREÇO MAIS REALISTA (FAIXA) ===== */
+    .price{
+      border:2px solid var(--tema);
+      color: #fff;
+      background: var(--tema);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .subtitle{
+      opacity:.92;
+      line-height:1.55;
+      font-size:1.02rem;
+      margin-top: 4px;
+    }
+
+    /* ===== DETALHES SEMPRE VISÍVEL ===== */
+    .details{
+      display:block;
+      border-top:4px solid var(--tema);
+      padding:14px 18px 18px;
+      background:#fcfcfc;
+    }
+
+    .details h3{
+      color: var(--tema);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .specs{
+      list-style:none;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .specs li{
+      border:2px solid #ddd;
+      border-radius:12px;
+      padding:10px;
+      background:#fff;
+      line-height: 1.35;
+    }
+
+    .note{
+      margin-top: 6px;
+      line-height: 1.65;
+      opacity: .95;
+    }
+
+    /* ===== CTA (BOTÕES DE CONTATO) ===== */
+    .cta{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items:center;
+    }
+
+    .btn{
+      border: 2px solid var(--tema);
+      background: var(--tema);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor:pointer;
+      font-weight: 900;
+      transition: transform .15s ease, filter .2s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.07); }
+
+    .btn.outline{
+      background:#fff;
+      color: var(--tema);
+    }
+
+    .btn.whatsapp{
+      border-color: #25D366;
+      background: #25D366;
+      color:#fff;
+    }
+
+    /* ===== SETAS ===== */
+    .arrow{
+      position:absolute;
+      top:50%;
+      transform: translateY(-50%);
+      width:52px;
+      height:52px;
+      border-radius:999px;
+      border:3px solid #000;
+      background:#fff;
+      cursor:pointer;
+      font-size:22px;
+      font-weight:900;
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+      transition: transform .15s ease;
+      user-select:none;
+      z-index:5;
+    }
+    .arrow:hover{ transform: translateY(-50%) scale(1.04); }
+    .arrow.left{ left:-18px; }
+    .arrow.right{ right:-18px; }
+
+    @media (max-width: 900px){
+      .media{ height:280px; }
+      .arrow.left{ left:8px; }
+      .arrow.right{ right:8px; }
+    }
+
+    /* ===== BOLINHAS ===== */
+    .dots{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      border:2px solid #000;
+      background:transparent;
+      cursor:pointer;
+    }
+    .dot.active{ background:#000; }
+
+    /* ===== TEMAS ===== */
+    .tema-azul { --tema:#1e5eff; }
+    .tema-preta { --tema:#111111; }
+    .tema-verde { --tema:#21b14b; }
+    .tema-vermelha { --tema:#e11d2e; }
+    .tema-branca-azul { --tema:#0ea5e9; }
+
+    footer{
+      margin-top: 26px;
+      background:#000;
+      color:#fff;
+      text-align:center;
+      padding:16px;
+    }
+
+    footer a{ color:#fff; font-weight: 900; text-decoration:none; }
+    footer a:hover{ text-decoration: underline; }
+  </style>
+</head>
+
+<body>
+  <header id="topHeader">
+    <h1>BMW S1000RR à Venda</h1>
+    <p>
+      Página demonstrativa para portfólio • carrossel autoplay • informações completas por anúncio
+    </p>
+  </header>
+
+  <div class="topbar">
+    <div class="chip">📩 Email: <a href="mailto:adaojunior454@gmail.com">adaojunior454@gmail.com</a></div>
+    <div class="chip">💼 LinkedIn: <a href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">/adao-souza-1456153a7</a></div>
+  </div>
+
+  <main class="container">
+    <section class="layout">
+
+      <!-- LATERAL ESQUERDA (2 IMAGENS LADO A LADO, MUDA COM O SLIDE) -->
+      <aside class="side" aria-label="Galeria lateral esquerda">
+        <div class="side-card">
+          <img id="left1" src="../imagem/TRASEIRA DA MOTO.png" alt="Lateral esquerda 1">
+        </div>
+        <div class="side-card">
+          <img id="left2" src="../imagem/TRASEIRA DA MOTO.png" alt="Lateral esquerda 2">
+        </div>
+      </aside>
+
+      <!-- CARROSSEL -->
+      <section class="carousel" id="carousel" aria-label="Carrossel de anúncios">
+        <button class="arrow left" type="button" aria-label="Voltar">‹</button>
+
+        <div class="viewport">
+          <div class="track" id="track">
+
+            <!-- SLIDE 1 -->
+            <article class="card tema-branca-azul"
+                     data-bg="#dff3ff" data-header="#063247"
+                     data-side-left1="../imagem/0 BRANCA E AZUL.jpeg"
+                     data-side-left2="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right1="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right2="../imagem/0 BRANCA E AZUL.jpeg">
+              <div class="media">
+                <img src="../imagem/0 BRANCA E AZUL.jpeg" alt="BMW S1000RR branca e azul">
+              </div>
+
+              <div class="content">
+                <div class="topline">
+                  <div>
+                    <h2>BMW S1000RR • Branca/Azul</h2>
+                    <div class="subtitle">Superbike para quem quer performance e presença. Revisões em dia.</div>
+                  </div>
+                  <span class="price">R$ 118.900 – R$ 129.900</span>
+                </div>
+
+                <div class="cta">
+                  <a class="btn" href="mailto:adaojunior454@gmail.com?subject=Tenho%20interesse%20na%20BMW%20S1000RR%20Branca%2FAzul">✉️ Email</a>
+                  <a class="btn outline" href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+
+                  <!-- WhatsApp: troque o número abaixo pelo seu (formato: 55DDDNÚMERO) -->
+                  <a class="btn whatsapp"
+                     href="https://wa.me/5541999999999?text=Oi!%20Tenho%20interesse%20na%20BMW%20S1000RR%20Branca%2FAzul.%20Podemos%20conversar%3F"
+                     target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="details">
+                <h3>Detalhes do anúncio</h3>
+                <ul class="specs">
+                  <li><b>Ano/Modelo:</b> 2021/2021</li>
+                  <li><b>Quilometragem:</b> 12.400 km</li>
+                  <li><b>Revisões:</b> histórico completo</li>
+                  <li><b>Documentação:</b> ok • sem leilão</li>
+                  <li><b>Estado:</b> sem detalhes • garagem</li>
+                  <li><b>Extras:</b> sliders • protetores</li>
+                </ul>
+                <p class="note">Anúncio modelo para portfólio: você pode trocar preços, km e condições quando quiser.</p>
+              </div>
+            </article>
+
+            <!-- SLIDE 2 -->
+            <article class="card tema-azul"
+                     data-bg="#e7eeff" data-header="#0b1f55"
+                     data-side-left1="../imagem/3AZUL.jpeg"
+                     data-side-left2="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right1="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right2="../imagem/3AZUL.jpeg">
+              <div class="media">
+                <img src="../imagem/3AZUL.jpeg" alt="BMW S1000RR azul">
+              </div>
+
+              <div class="content">
+                <div class="topline">
+                  <div>
+                    <h2>BMW S1000RR • Azul</h2>
+                    <div class="subtitle">Baixa km, visual impecável e pronta pra rodar. Excelente custo-benefício.</div>
+                  </div>
+                  <span class="price">R$ 132.900 – R$ 145.900</span>
+                </div>
+
+                <div class="cta">
+                  <a class="btn" href="mailto:adaojunior454@gmail.com?subject=Interesse%20na%20BMW%20S1000RR%20Azul">✉️ Email</a>
+                  <a class="btn outline" href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                  <a class="btn whatsapp"
+                     href="https://wa.me/5541999999999?text=Oi!%20Tenho%20interesse%20na%20BMW%20S1000RR%20Azul.%20Podemos%20conversar%3F"
+                     target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="details">
+                <h3>Detalhes do anúncio</h3>
+                <ul class="specs">
+                  <li><b>Ano/Modelo:</b> 2022/2022</li>
+                  <li><b>Quilometragem:</b> 8.900 km</li>
+                  <li><b>Revisões:</b> concessionária/nota</li>
+                  <li><b>Documentação:</b> ok • sem sinistro</li>
+                  <li><b>Estado:</b> carenagens ok • sem riscos</li>
+                  <li><b>Extras:</b> manetes • protetor motor</li>
+                </ul>
+                <p class="note">Ideal para quem quer baixa km e anúncio “premium” com informações completas.</p>
+              </div>
+            </article>
+
+            <!-- SLIDE 3 -->
+            <article class="card tema-preta"
+                     data-bg="#eaeaea" data-header="#000000"
+                     data-side-left1="../imagem/4PRETA.jpeg"
+                     data-side-left2="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right1="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right2="../imagem/4PRETA.jpeg">
+              <div class="media">
+                <img src="../imagem/4PRETA.jpeg" alt="BMW S1000RR preta">
+              </div>
+
+              <div class="content">
+                <div class="topline">
+                  <div>
+                    <h2>BMW S1000RR • Preta (Stealth)</h2>
+                    <div class="subtitle">Visual agressivo e “stealth”. Entrega forte e ciclística afiada.</div>
+                  </div>
+                  <span class="price">R$ 109.900 – R$ 124.900</span>
+                </div>
+
+                <div class="cta">
+                  <a class="btn" href="mailto:adaojunior454@gmail.com?subject=Interesse%20na%20BMW%20S1000RR%20Preta">✉️ Email</a>
+                  <a class="btn outline" href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                  <a class="btn whatsapp"
+                     href="https://wa.me/5541999999999?text=Oi!%20Tenho%20interesse%20na%20BMW%20S1000RR%20Preta.%20Podemos%20conversar%3F"
+                     target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="details">
+                <h3>Detalhes do anúncio</h3>
+                <ul class="specs">
+                  <li><b>Ano/Modelo:</b> 2020/2020</li>
+                  <li><b>Quilometragem:</b> 18.300 km</li>
+                  <li><b>Revisões:</b> feitas no prazo</li>
+                  <li><b>Documentação:</b> ok • recibo em branco</li>
+                  <li><b>Estado:</b> mecânica ok • sem barulhos</li>
+                  <li><b>Extras:</b> suporte placa curto • protetores</li>
+                </ul>
+                <p class="note">Perfeita pra venda rápida se você colocar boas fotos + checklist do que foi revisado.</p>
+              </div>
+            </article>
+
+            <!-- SLIDE 4 -->
+            <article class="card tema-verde"
+                     data-bg="#e6fff0" data-header="#0b3a1b"
+                     data-side-left1="../imagem/5 VERDE.jpeg"
+                     data-side-left2="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right1="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right2="../imagem/5 VERDE.jpeg">
+              <div class="media">
+                <img src="../imagem/5 VERDE.jpeg" alt="BMW S1000RR verde">
+              </div>
+
+              <div class="content">
+                <div class="topline">
+                  <div>
+                    <h2>BMW S1000RR • Verde</h2>
+                    <div class="subtitle">Cor rara e chamativa. Baixa km, garagem e pronta para rodar.</div>
+                  </div>
+                  <span class="price">R$ 155.900 – R$ 179.900</span>
+                </div>
+
+                <div class="cta">
+                  <a class="btn" href="mailto:adaojunior454@gmail.com?subject=Interesse%20na%20BMW%20S1000RR%20Verde">✉️ Email</a>
+                  <a class="btn outline" href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                  <a class="btn whatsapp"
+                     href="https://wa.me/5541999999999?text=Oi!%20Tenho%20interesse%20na%20BMW%20S1000RR%20Verde.%20Podemos%20conversar%3F"
+                     target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="details">
+                <h3>Detalhes do anúncio</h3>
+                <ul class="specs">
+                  <li><b>Ano/Modelo:</b> 2023/2023</li>
+                  <li><b>Quilometragem:</b> 6.200 km</li>
+                  <li><b>Revisões:</b> em dia</li>
+                  <li><b>Documentação:</b> ok • sem restrições</li>
+                  <li><b>Estado:</b> impecável • sem detalhes</li>
+                  <li><b>Extras:</b> protetor radiador • tampas</li>
+                </ul>
+                <p class="note">Esse anúncio é o “premium” do site: preço maior e km menor (faz sentido).</p>
+              </div>
+            </article>
+
+            <!-- SLIDE 5 -->
+            <article class="card tema-vermelha"
+                     data-bg="#ffe7ea" data-header="#4a0710"
+                     data-side-left1="../imagem/7 VERMELHA.jpeg"
+                     data-side-left2="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right1="../imagem/TRASEIRA DA MOTO.png"
+                     data-side-right2="../imagem/7 VERMELHA.jpeg">
+              <div class="media">
+                <img src="../imagem/7 VERMELHA.jpeg" alt="BMW S1000RR vermelha">
+              </div>
+
+              <div class="content">
+                <div class="topline">
+                  <div>
+                    <h2>BMW S1000RR • Vermelha</h2>
+                    <div class="subtitle">Anúncio bem chamativo. Revisada e pronta para viajar.</div>
+                  </div>
+                  <span class="price">R$ 99.900 – R$ 112.900</span>
+                </div>
+
+                <div class="cta">
+                  <a class="btn" href="mailto:adaojunior454@gmail.com?subject=Interesse%20na%20BMW%20S1000RR%20Vermelha">✉️ Email</a>
+                  <a class="btn outline" href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                  <a class="btn whatsapp"
+                     href="https://wa.me/5541999999999?text=Oi!%20Tenho%20interesse%20na%20BMW%20S1000RR%20Vermelha.%20Podemos%20conversar%3F"
+                     target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
+                </div>
+              </div>
+
+              <div class="details">
+                <h3>Detalhes do anúncio</h3>
+                <ul class="specs">
+                  <li><b>Ano/Modelo:</b> 2019/2019</li>
+                  <li><b>Quilometragem:</b> 22.700 km</li>
+                  <li><b>Revisões:</b> histórico completo</li>
+                  <li><b>Documentação:</b> ok • transferência fácil</li>
+                  <li><b>Estado:</b> revisada • pronta para rodar</li>
+                  <li><b>Extras:</b> bolha esportiva • protetores</li>
+                </ul>
+                <p class="note">Preço menor e km maior: fica mais realista e coerente pra venda.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <button class="arrow right" type="button" aria-label="Avançar">›</button>
+        <div class="dots" id="dots"></div>
+      </section>
+
+      <!-- LATERAL DIREITA (2 IMAGENS LADO A LADO, MUDA COM O SLIDE) -->
+      <aside class="side" aria-label="Galeria lateral direita">
+        <div class="side-card">
+          <img id="right1" src="../imagem/TRASEIRA DA MOTO.png" alt="Lateral direita 1">
+        </div>
+        <div class="side-card">
+          <img id="right2" src="../imagem/TRASEIRA DA MOTO.png" alt="Lateral direita 2">
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Feito por Adão Junior •
+      <a href="mailto:adaojunior454@gmail.com">adaojunior454@gmail.com</a> •
+      <a href="https://www.linkedin.com/in/adao-souza-1456153a7/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </p>
+  </footer>
+
+  <script>
+    const track = document.getElementById("track");
+    const slides = Array.from(track.querySelectorAll(".card"));
+    const btnLeft = document.querySelector(".arrow.left");
+    const btnRight = document.querySelector(".arrow.right");
+    const dotsEl = document.getElementById("dots");
+    const carouselEl = document.getElementById("carousel");
+    const headerEl = document.getElementById("topHeader");
+
+    // Laterais (imagens que mudam)
+    const left1 = document.getElementById("left1");
+    const left2 = document.getElementById("left2");
+    const right1 = document.getElementById("right1");
+    const right2 = document.getElementById("right2");
+
+    let index = 0;
+    let autoplayTimer = null;
+    const AUTOPLAY_MS = 3200;
+
+    // cria bolinhas
+    slides.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.className = "dot" + (i === 0 ? " active" : "");
+      dot.type = "button";
+      dot.addEventListener("click", () => goTo(i));
+      dotsEl.appendChild(dot);
+    });
+
+    function updateDots() {
+      const dots = dotsEl.querySelectorAll(".dot");
+      dots.forEach((d, i) => d.classList.toggle("active", i === index));
+    }
+
+    function applyPageTheme() {
+      const current = slides[index];
+      const bg = current.dataset.bg || "#f2f2f2";
+      const headerBg = current.dataset.header || "#000";
+      document.body.style.background = bg;
+      headerEl.style.background = headerBg;
+    }
+
+    // muda as imagens laterais conforme o card atual
+    function applySideImages() {
+      const current = slides[index];
+
+      const l1 = current.dataset.sideLeft1 || "../imagem/TRASEIRA DA MOTO.png";
+      const l2 = current.dataset.sideLeft2 || "../imagem/TRASEIRA DA MOTO.png";
+      const r1 = current.dataset.sideRight1 || "../imagem/TRASEIRA DA MOTO.png";
+      const r2 = current.dataset.sideRight2 || "../imagem/TRASEIRA DA MOTO.png";
+
+      left1.src = l1;
+      left2.src = l2;
+      right1.src = r1;
+      right2.src = r2;
+    }
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      updateDots();
+      applyPageTheme();
+      applySideImages();
+    }
+
+    btnLeft.addEventListener("click", () => goTo(index - 1));
+    btnRight.addEventListener("click", () => goTo(index + 1));
+
+    // teclado
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") goTo(index - 1);
+      if (e.key === "ArrowRight") goTo(index + 1);
+    });
+
+    // autoplay
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => goTo(index + 1), AUTOPLAY_MS);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+
+    // pausa no hover
+    carouselEl.addEventListener("mouseenter", stopAutoplay);
+    carouselEl.addEventListener("mouseleave", startAutoplay);
+
+    // inicia
+    goTo(0);
+    startAutoplay();
+  </script>
+</body>
+</html>
