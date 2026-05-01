@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW S1000RR | Superbike Suprema</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue:  #1C69D3;
+      --red:   #E8000B;
+      --black: #0A0A0F;
+      --dark:  #0F0F18;
+      --gray:  #13131f;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Orbitron', sans-serif;
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* ─── CURSOR ─── */
+    #cursor {
+      width: 20px; height: 20px;
+      border: 2px solid var(--blue);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .18s, height .18s, background .18s;
+      box-shadow: 0 0 10px var(--blue), 0 0 22px rgba(28,105,211,.4);
+    }
+    #cursor-dot {
+      width: 4px; height: 4px;
+      background: var(--blue);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+    }
+    .cursor-trail {
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      background: rgba(28,105,211,.45);
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10,10,15,.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(28,105,211,.25);
+      transition: padding .3s, background .3s;
+    }
+    nav.scrolled { padding: 10px 48px; background: rgba(10,10,15,.97); }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 5px;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: .68rem; letter-spacing: 2.5px; text-transform: uppercase;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--blue);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative; height: 100vh; min-height: 680px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute; inset: 0; z-index: 0;
+      width: 100%; height: 100%;
+    }
+    #speed-lines {
+      position: absolute; inset: 0; z-index: 1; overflow: hidden;
+    }
+    .speed-line {
+      position: absolute; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(28,105,211,.45), transparent);
+      animation: speedLine linear infinite;
+    }
+    @keyframes speedLine {
+      from { transform: translateX(-110%); opacity: 0; }
+      20%  { opacity: 1; }
+      80%  { opacity: 1; }
+      to   { transform: translateX(210%); opacity: 0; }
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 20px;
+    }
+    .hero-pre {
+      font-size: .7rem; letter-spacing: 7px;
+      color: var(--blue); margin-bottom: 14px; text-transform: uppercase;
+    }
+    .hero-title-wrap { position: relative; display: inline-block; }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 13rem);
+      line-height: .88; letter-spacing: 6px;
+      background: linear-gradient(135deg, #fff 0%, #b8d4f8 35%, #1C69D3 65%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .glitter-overlay {
+      position: absolute; inset: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 15vw, 13rem);
+      line-height: .88; letter-spacing: 6px;
+      background: linear-gradient(105deg,
+        transparent 30%,
+        rgba(255,255,255,.75) 50%,
+        transparent 70%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes shimmer {
+      0%   { background-position: -250% 0; }
+      100% { background-position: 250% 0; }
+    }
+    .hero-sub {
+      font-size: clamp(.75rem, 1.8vw, 1rem);
+      letter-spacing: 3px; color: rgba(255,255,255,.5);
+      margin-top: 14px; text-transform: uppercase;
+    }
+    .hero-stats {
+      display: flex; gap: 56px;
+      justify-content: center; margin-top: 64px;
+    }
+    .stat { text-align: center; }
+    .stat-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.6rem; color: var(--white); line-height: 1;
+    }
+    .stat-value sup { font-size: 1.8rem; color: var(--blue); vertical-align: super; }
+    .stat-label {
+      font-size: .58rem; letter-spacing: 3px;
+      color: rgba(255,255,255,.42); margin-top: 5px; text-transform: uppercase;
+    }
+    .stat-divider {
+      width: 1px; align-self: stretch;
+      background: rgba(28,105,211,.35);
+    }
+    .scroll-hint {
+      position: absolute; bottom: 28px; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: .45; animation: bobble 2.2s ease-in-out infinite;
+    }
+    .scroll-hint span { font-size: .52rem; letter-spacing: 3px; text-transform: uppercase; }
+    .scroll-hint-arrow {
+      width: 18px; height: 18px;
+      border-right: 1px solid white; border-bottom: 1px solid white;
+      transform: rotate(45deg);
+    }
+    @keyframes bobble {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    .section-inner {
+      max-width: 1380px; margin: 0 auto; padding: 100px 48px;
+    }
+    .section-label {
+      font-size: .62rem; letter-spacing: 5px;
+      color: var(--blue); text-transform: uppercase; margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1;
+      margin-bottom: 64px;
+    }
+    .section-title em { font-style: normal; color: var(--blue); }
+
+    /* ─── REVEAL ─── */
+    .reveal {
+      opacity: 0; transform: translateY(38px);
+      transition: opacity .85s ease, transform .85s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── SPECS ─── */
+    #specs { background: linear-gradient(180deg, var(--black) 0%, var(--gray) 100%); }
+    .specs-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .spec-bars { display: flex; flex-direction: column; gap: 30px; }
+    .spec-header {
+      display: flex; justify-content: space-between; margin-bottom: 9px;
+    }
+    .spec-name {
+      font-size: .67rem; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(255,255,255,.65);
+    }
+    .spec-val { font-size: .67rem; letter-spacing: 1px; color: var(--blue); }
+    .spec-track {
+      height: 4px; background: rgba(255,255,255,.07);
+      border-radius: 2px; overflow: hidden;
+    }
+    .spec-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(to right, var(--blue), #6db0ff);
+      border-radius: 2px;
+      transition: width 1.3s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 0 8px rgba(28,105,211,.55);
+    }
+    .gauge-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    #rpm-canvas { display: block; }
+    .gauge-label {
+      font-size: .6rem; letter-spacing: 3px; color: rgba(255,255,255,.35);
+      text-transform: uppercase;
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--black); }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+    }
+    .gallery-card {
+      position: relative; border-radius: 10px; overflow: hidden;
+      aspect-ratio: 4/3; cursor: pointer;
+      border: 1px solid rgba(28,105,211,.18);
+      transition: border-color .3s, transform .35s;
+    }
+    .gallery-card:hover { border-color: var(--blue); transform: scale(1.025); }
+    .gc-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem; letter-spacing: 4px;
+      color: rgba(255,255,255,.25);
+    }
+    .gc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, transparent 55%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end;
+      padding: 16px 18px;
+      font-size: .65rem; letter-spacing: 2px; color: rgba(255,255,255,.8);
+    }
+    .gallery-card:hover .gc-overlay { opacity: 1; }
+    .gc1 { background: linear-gradient(135deg,#060614,#1a3560); }
+    .gc2 { background: linear-gradient(135deg,#130505,#3b0a0a); }
+    .gc3 { background: linear-gradient(135deg,#0a0a0a,#1e1e1e); }
+    .gc4 { background: linear-gradient(135deg,#071628,#1C69D3); }
+    .gc5 { background: linear-gradient(135deg,#0e0605,#2b0505); }
+    .gc6 { background: linear-gradient(135deg,#080e1a,#0f2244); }
+    .gc-badge {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(28,105,211,.2);
+      border: 1px solid rgba(28,105,211,.5);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: .55rem; letter-spacing: 2px; color: rgba(255,255,255,.6);
+    }
+    .gallery-card img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .gallery-card:hover img { transform: scale(1.07); }
+
+    /* ─── HIGHLIGHTS ─── */
+    #highlights { background: var(--black); }
+    .hl-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .hl-card {
+      background: linear-gradient(135deg,rgba(28,105,211,.07) 0%,rgba(10,10,15,.95) 100%);
+      border: 1px solid rgba(28,105,211,.22);
+      border-radius: 14px; padding: 42px 32px;
+      position: relative; overflow: hidden;
+      transition: border-color .3s, transform .35s;
+    }
+    .hl-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(to right, transparent, var(--blue), transparent);
+    }
+    .hl-card:hover { border-color: var(--blue); transform: translateY(-5px); }
+    .hl-icon { font-size: 2.4rem; margin-bottom: 22px; display: block; }
+    .hl-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 2px; margin-bottom: 14px;
+    }
+    .hl-text {
+      font-size: .72rem; line-height: 1.9;
+      color: rgba(255,255,255,.52); letter-spacing: .4px;
+    }
+    .hl-num {
+      position: absolute; bottom: 16px; right: 22px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; color: rgba(28,105,211,.08); line-height: 1;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050508;
+      border-top: 1px solid rgba(28,105,211,.18);
+      padding: 70px 48px 50px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.2rem; letter-spacing: 8px; margin-bottom: 6px;
+    }
+    .footer-logo span { color: var(--blue); }
+    .footer-tagline {
+      font-size: .62rem; letter-spacing: 4px;
+      color: rgba(255,255,255,.28); text-transform: uppercase; margin-bottom: 44px;
+    }
+    .footer-divider {
+      width: 60px; height: 1px;
+      background: rgba(28,105,211,.4); margin: 0 auto 44px;
+    }
+    .social-links {
+      display: flex; gap: 16px;
+      justify-content: center; margin-bottom: 44px;
+    }
+    .social-link {
+      width: 46px; height: 46px;
+      border: 1px solid rgba(28,105,211,.35);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      font-size: .65rem; letter-spacing: 0;
+      color: rgba(255,255,255,.45);
+      transition: all .3s;
+    }
+    .social-link:hover {
+      border-color: var(--blue); color: var(--white);
+      background: rgba(28,105,211,.15);
+      box-shadow: 0 0 18px rgba(28,105,211,.4);
+    }
+    .footer-copy {
+      font-size: .58rem; letter-spacing: 2px;
+      color: rgba(255,255,255,.18); text-transform: uppercase;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .specs-grid { grid-template-columns: 1fr; }
+      .gauge-wrap { display: none; }
+    }
+    @media (max-width: 860px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .hl-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 18px; }
+    }
+    @media (max-width: 580px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .stat-divider { display: none; }
+      .nav-links { display: none; }
+      .section-inner { padding: 70px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── CURSOR ── -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">S<span>1000</span>RR</a>
+  <ul class="nav-links">
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#specs">Specs</a></li>
+    <li><a href="#gallery">Galeria</a></li>
+    <li><a href="#highlights">Destaques</a></li>
+    <li><a href="#footer">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div id="speed-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-pre">BMW Motorrad · Edição 2024</div>
+
+    <div class="hero-title-wrap">
+      <div class="hero-title">S1000RR</div>
+      <div class="glitter-overlay" aria-hidden="true">S1000RR</div>
+    </div>
+
+    <div class="hero-sub">Superbike Suprema — Domínio Total da Pista</div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-value"><span id="cnt-cv">0</span><sup>cv</sup></div>
+        <div class="stat-label">Potência</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-value"><span id="cnt-cc">0</span><sup>cc</sup></div>
+        <div class="stat-label">Cilindrada</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-value"><span id="cnt-kph">0</span><sup>km/h</sup></div>
+        <div class="stat-label">Vel. Máxima</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-hint-arrow"></div>
+  </div>
+</section>
+
+<!-- ── SPECS ── -->
+<div id="specs">
+  <div class="section-inner">
+    <div class="specs-grid">
+      <div>
+        <div class="section-label reveal">Especificações Técnicas</div>
+        <h2 class="section-title reveal">MOTOR <em>PURO</em></h2>
+        <div class="spec-bars">
+          <div class="spec-item reveal">
+            <div class="spec-header">
+              <span class="spec-name">Potência</span>
+              <span class="spec-val">210 CV @ 13.500 RPM</span>
+            </div>
+            <div class="spec-track"><div class="spec-fill" data-w="100"></div></div>
+          </div>
+          <div class="spec-item reveal">
+            <div class="spec-header">
+              <span class="spec-name">Torque</span>
+              <span class="spec-val">113 Nm @ 11.000 RPM</span>
+            </div>
+            <div class="spec-track"><div class="spec-fill" data-w="81"></div></div>
+          </div>
+          <div class="spec-item reveal">
+            <div class="spec-header">
+              <span class="spec-name">Relação Peso / Potência</span>
+              <span class="spec-val">1,04 CV/kg</span>
+            </div>
+            <div class="spec-track"><div class="spec-fill" data-w="95"></div></div>
+          </div>
+          <div class="spec-item reveal">
+            <div class="spec-header">
+              <span class="spec-name">Aceleração 0–100 km/h</span>
+              <span class="spec-val">3,1 segundos</span>
+            </div>
+            <div class="spec-track"><div class="spec-fill" data-w="98"></div></div>
+          </div>
+          <div class="spec-item reveal">
+            <div class="spec-header">
+              <span class="spec-name">Suspensão DDC Semi-Ativa</span>
+              <span class="spec-val">Adaptativa em tempo real</span>
+            </div>
+            <div class="spec-track"><div class="spec-fill" data-w="90"></div></div>
+          </div>
+          <div class="spec-item reveal">
+            <div class="spec-header">
+              <span class="spec-name">Freios Brembo M50</span>
+              <span class="spec-val">ABS Race Pro cornering</span>
+            </div>
+            <div class="spec-track"><div class="spec-fill" data-w="97"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gauge-wrap reveal">
+        <canvas id="rpm-canvas" width="320" height="320"></canvas>
+        <div class="gauge-label">Tacômetro — RPM × 1000</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-label reveal">Galeria Visual</div>
+    <h2 class="section-title reveal">A BELEZA DA <em>VELOCIDADE</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-card gc1 reveal">
+        <img src="../imagem/4PRETA.jpeg" alt="S1000RR Preta - Edição Pista">
+        <div class="gc-badge">PISTA</div>
+        <div class="gc-overlay">Edição Pista 2024</div>
+      </div>
+      <div class="gallery-card gc2 reveal" style="transition-delay:.1s">
+        <img src="../imagem/1.jpeg" alt="S1000RR Motor">
+        <div class="gc-badge">MOTOR</div>
+        <div class="gc-overlay">Inline-4 · 999cc · ShiftCam</div>
+      </div>
+      <div class="gallery-card gc3 reveal" style="transition-delay:.2s">
+        <img src="../imagem/TRASEIRA DA MOTO.png" alt="S1000RR Vista Traseira">
+        <div class="gc-badge">DESIGN</div>
+        <div class="gc-overlay">Vista Traseira · Stealth</div>
+      </div>
+      <div class="gallery-card gc4 reveal" style="transition-delay:.1s">
+        <img src="../imagem/0 BRANCA E AZUL.jpeg" alt="S1000RR Branca e Azul">
+        <div class="gc-badge">AERO</div>
+        <div class="gc-overlay">Winglets · Downforce Ativo</div>
+      </div>
+      <div class="gallery-card gc5 reveal" style="transition-delay:.2s">
+        <img src="../imagem/6 AZUL.jpeg" alt="S1000RR Azul">
+        <div class="gc-badge">COCKPIT</div>
+        <div class="gc-overlay">TFT 6.5" · ConnectedRide</div>
+      </div>
+      <div class="gallery-card gc6 reveal" style="transition-delay:.3s">
+        <img src="../imagem/7 VERMELHA.jpeg" alt="S1000RR Vermelha">
+        <div class="gc-badge">PNEUS</div>
+        <div class="gc-overlay">Pirelli Supercorsa SP V3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HIGHLIGHTS ── -->
+<section id="highlights">
+  <div class="section-inner">
+    <div class="section-label reveal">Por que a S1000RR?</div>
+    <h2 class="section-title reveal">TRÊS <em>PILARES</em></h2>
+    <div class="hl-grid">
+      <div class="hl-card reveal">
+        <span class="hl-icon">⚙️</span>
+        <div class="hl-title">Motor</div>
+        <p class="hl-text">
+          Motor 999cc inline-4 com 210 CV — DNA direto dos protótipos MotoGP.
+          ShiftCam de fase variável, injeção de alta pressão e Quick Shifter Pro
+          bidirecional inclusos de série para performance máxima.
+        </p>
+        <div class="hl-num">01</div>
+      </div>
+      <div class="hl-card reveal" style="transition-delay:.15s">
+        <span class="hl-icon">🌬️</span>
+        <div class="hl-title">Aerodinâmica</div>
+        <p class="hl-text">
+          Winglets gerados via CFD (dinâmica computacional de fluidos) criam
+          downforce significativo acima de 200 km/h, estabilizando a moto
+          sem comprometer eficiência ou manobrabilidade em curvas fechadas.
+        </p>
+        <div class="hl-num">02</div>
+      </div>
+      <div class="hl-card reveal" style="transition-delay:.3s">
+        <span class="hl-icon">🖥️</span>
+        <div class="hl-title">Tecnologia</div>
+        <p class="hl-text">
+          TFT full-color de 6,5" com BMW ConnectedRide, suspensão DDC semi-ativa,
+          tração DTC cornering, ABS Race Pro, Launch Control e modos
+          Race · Rain · Road · Dynamic configuráveis pelo piloto.
+        </p>
+        <div class="hl-num">03</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <div class="footer-logo">S<span>1000</span>RR</div>
+  <div class="footer-tagline">A Superbike Definitiva da BMW Motorrad</div>
+  <div class="footer-divider"></div>
+  <div class="social-links">
+    <a href="#" class="social-link" aria-label="Instagram">IG</a>
+    <a href="#" class="social-link" aria-label="YouTube">YT</a>
+    <a href="#" class="social-link" aria-label="Facebook">FB</a>
+    <a href="#" class="social-link" aria-label="Twitter">X</a>
+    <a href="#" class="social-link" aria-label="LinkedIn">LI</a>
+  </div>
+  <div class="footer-copy">© 2024 BMW Motorrad · Portfólio Demonstrativo · Adão Junior</div>
+</footer>
+
+<script>
+/* ════════════════════════════════
+   CUSTOM CURSOR + TRAIL
+════════════════════════════════ */
+const cursorEl  = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursor-dot');
+const TRAIL_LEN = 10;
+const trails    = [];
+
+for (let i = 0; i < TRAIL_LEN; i++) {
+  const t = document.createElement('div');
+  t.className = 'cursor-trail';
+  const s = Math.max(2, 9 - i);
+  t.style.width  = s + 'px';
+  t.style.height = s + 'px';
+  t.style.opacity = ((TRAIL_LEN - i) / TRAIL_LEN) * 0.5;
+  document.body.appendChild(t);
+  trails.push({ el: t, x: -100, y: -100 });
+}
+
+let mx = 0, my = 0, cx = 0, cy = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursorDot.style.left = mx + 'px';
+  cursorDot.style.top  = my + 'px';
+});
+document.addEventListener('mousedown', () => {
+  cursorEl.style.width  = '34px';
+  cursorEl.style.height = '34px';
+  cursorEl.style.background = 'rgba(28,105,211,.18)';
+});
+document.addEventListener('mouseup', () => {
+  cursorEl.style.width  = '20px';
+  cursorEl.style.height = '20px';
+  cursorEl.style.background = 'transparent';
+});
+
+(function loopCursor() {
+  cx += (mx - cx) * 0.14;
+  cy += (my - cy) * 0.14;
+  cursorEl.style.left = cx + 'px';
+  cursorEl.style.top  = cy + 'px';
+
+  for (let i = trails.length - 1; i > 0; i--) {
+    trails[i].x += (trails[i-1].x - trails[i].x) * 0.22;
+    trails[i].y += (trails[i-1].y - trails[i].y) * 0.22;
+    trails[i].el.style.left = trails[i].x + 'px';
+    trails[i].el.style.top  = trails[i].y + 'px';
+  }
+  trails[0].x += (mx - trails[0].x) * 0.32;
+  trails[0].y += (my - trails[0].y) * 0.32;
+  trails[0].el.style.left = trails[0].x + 'px';
+  trails[0].el.style.top  = trails[0].y + 'px';
+
+  requestAnimationFrame(loopCursor);
+})();
+
+/* ════════════════════════════════
+   HERO CANVAS — PARTICLES
+════════════════════════════════ */
+const heroCanvas = document.getElementById('hero-canvas');
+const hCtx = heroCanvas.getContext('2d');
+
+function sizeHeroCanvas() {
+  heroCanvas.width  = heroCanvas.offsetWidth;
+  heroCanvas.height = heroCanvas.offsetHeight;
+}
+sizeHeroCanvas();
+window.addEventListener('resize', sizeHeroCanvas);
+
+const PCOUNT = 145;
+const ptcls  = [];
+
+class Particle {
+  constructor(init) {
+    this.reset(init);
+  }
+  reset(init) {
+    this.x  = Math.random() * heroCanvas.width;
+    this.y  = init ? Math.random() * heroCanvas.height : heroCanvas.height + 10;
+    this.r  = Math.random() * 2.4 + 0.4;
+    this.vx = (Math.random() - 0.5) * 0.35;
+    this.vy = -(Math.random() * 0.55 + 0.08);
+    this.baseA = Math.random() * 0.55 + 0.2;
+    this.pulse = Math.random() * Math.PI * 2;
+    this.pspd  = Math.random() * 0.035 + 0.008;
+    this.isBlue = Math.random() > 0.65;
+  }
+  tick() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.pulse += this.pspd;
+    this.alpha = this.baseA * (0.55 + 0.45 * Math.sin(this.pulse));
+    if (this.y < -8) this.reset(false);
+  }
+  draw() {
+    hCtx.save();
+    hCtx.beginPath();
+    hCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    const col = this.isBlue ? '28,105,211' : '200,220,255';
+    hCtx.shadowBlur  = this.r * 7;
+    hCtx.shadowColor = `rgba(${col},${this.alpha})`;
+    hCtx.fillStyle   = `rgba(${col},${this.alpha})`;
+    hCtx.fill();
+    hCtx.restore();
+  }
+}
+
+for (let i = 0; i < PCOUNT; i++) ptcls.push(new Particle(true));
+
+(function loopParticles() {
+  hCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+  ptcls.forEach(p => { p.tick(); p.draw(); });
+  requestAnimationFrame(loopParticles);
+})();
+
+/* ════════════════════════════════
+   SPEED LINES
+════════════════════════════════ */
+const slContainer = document.getElementById('speed-lines');
+for (let i = 0; i < 22; i++) {
+  const sl = document.createElement('div');
+  sl.className = 'speed-line';
+  sl.style.cssText = `
+    top: ${Math.random() * 100}%;
+    width: ${Math.random() * 280 + 80}px;
+    left: 0;
+    animation-delay: ${Math.random() * 2.5}s;
+    animation-duration: ${(Math.random() * .9 + .7).toFixed(2)}s;
+    opacity: ${(Math.random() * .35 + .05).toFixed(2)};
+  `;
+  slContainer.appendChild(sl);
+}
+
+/* ════════════════════════════════
+   ANIMATED COUNTERS
+════════════════════════════════ */
+function counter(el, target, ms) {
+  let start = null;
+  (function step(ts) {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / ms, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(ease * target);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  })(performance.now());
+}
+
+let cntDone = false;
+function runCounters() {
+  if (cntDone) return;
+  cntDone = true;
+  counter(document.getElementById('cnt-cv'),  210, 1900);
+  counter(document.getElementById('cnt-cc'),  999, 2100);
+  counter(document.getElementById('cnt-kph'), 306, 2500);
+}
+setTimeout(runCounters, 500);
+
+/* ════════════════════════════════
+   NAVBAR SCROLL
+════════════════════════════════ */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 55);
+}, { passive: true });
+
+/* ════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════ */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+/* ════════════════════════════════
+   SPEC BAR FILL (triggered on reveal)
+════════════════════════════════ */
+const fillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const fill = e.target.querySelector('.spec-fill');
+    if (fill) fill.style.width = fill.dataset.w + '%';
+    fillObs.unobserve(e.target);
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.spec-item').forEach(el => fillObs.observe(el));
+
+/* ════════════════════════════════
+   RPM GAUGE CANVAS
+════════════════════════════════ */
+const rpmC   = document.getElementById('rpm-canvas');
+const rCtx   = rpmC.getContext('2d');
+const CX     = rpmC.width  / 2;
+const CY     = rpmC.height / 2;
+const RADIUS = 122;
+const START  = Math.PI * 0.75;
+const SWEEP  = Math.PI * 1.5;
+
+let curRPM = 0, tgtRPM = 0;
+
+function drawRPM(rpm) {
+  rCtx.clearRect(0, 0, rpmC.width, rpmC.height);
+
+  // outer glow ring
+  rCtx.beginPath();
+  rCtx.arc(CX, CY, RADIUS + 12, 0, Math.PI * 2);
+  rCtx.strokeStyle = 'rgba(28,105,211,.12)';
+  rCtx.lineWidth = 1; rCtx.stroke();
+
+  // bg arc
+  rCtx.beginPath();
+  rCtx.arc(CX, CY, RADIUS, START, START + SWEEP);
+  rCtx.strokeStyle = 'rgba(255,255,255,.05)';
+  rCtx.lineWidth = 14; rCtx.lineCap = 'round'; rCtx.stroke();
+
+  // value arc
+  const hot = rpm > 11.5;
+  const endA = START + (rpm / 14) * SWEEP;
+  const grad = rCtx.createLinearGradient(CX - RADIUS, CY, CX + RADIUS, CY);
+  grad.addColorStop(0,    '#1C69D3');
+  grad.addColorStop(0.75, '#5aaaff');
+  grad.addColorStop(1,    hot ? '#E8000B' : '#9dd0ff');
+
+  rCtx.beginPath();
+  rCtx.arc(CX, CY, RADIUS, START, endA);
+  rCtx.strokeStyle  = grad;
+  rCtx.lineWidth    = 14; rCtx.lineCap = 'round';
+  rCtx.shadowBlur   = 22;
+  rCtx.shadowColor  = hot ? 'rgba(232,0,11,.55)' : 'rgba(28,105,211,.7)';
+  rCtx.stroke();
+  rCtx.shadowBlur   = 0;
+
+  // ticks + labels
+  for (let i = 0; i <= 14; i++) {
+    const a  = START + (i / 14) * SWEEP;
+    const maj = i % 2 === 0;
+    const in1 = maj ? RADIUS - 22 : RADIUS - 13;
+    rCtx.beginPath();
+    rCtx.moveTo(CX + Math.cos(a) * (RADIUS - 3), CY + Math.sin(a) * (RADIUS - 3));
+    rCtx.lineTo(CX + Math.cos(a) * in1,           CY + Math.sin(a) * in1);
+    rCtx.strokeStyle = i > 11 ? 'rgba(232,0,11,.8)' : 'rgba(255,255,255,.28)';
+    rCtx.lineWidth   = maj ? 2 : 1;
+    rCtx.lineCap     = 'butt'; rCtx.stroke();
+
+    if (maj) {
+      const tx = CX + Math.cos(a) * (RADIUS - 38);
+      const ty = CY + Math.sin(a) * (RADIUS - 38);
+      rCtx.fillStyle     = i > 11 ? 'rgba(232,0,11,.9)' : 'rgba(255,255,255,.45)';
+      rCtx.font          = '10px Orbitron,sans-serif';
+      rCtx.textAlign     = 'center';
+      rCtx.textBaseline  = 'middle';
+      rCtx.fillText(i, tx, ty);
+    }
+  }
+
+  // center fill
+  rCtx.beginPath();
+  rCtx.arc(CX, CY, RADIUS - 28, 0, Math.PI * 2);
+  rCtx.fillStyle = 'rgba(8,8,14,.93)'; rCtx.fill();
+
+  // RPM number
+  rCtx.fillStyle    = hot ? '#E8000B' : '#ffffff';
+  rCtx.font         = 'bold 32px Orbitron,sans-serif';
+  rCtx.textAlign    = 'center';
+  rCtx.textBaseline = 'middle';
+  rCtx.fillText(rpm.toFixed(1), CX, CY - 10);
+
+  rCtx.fillStyle    = 'rgba(255,255,255,.3)';
+  rCtx.font         = '8px Orbitron,sans-serif';
+  rCtx.fillText('×1000 RPM', CX, CY + 18);
+
+  // needle
+  const nAngle = START + (rpm / 14) * SWEEP;
+  rCtx.save();
+  rCtx.translate(CX, CY);
+  rCtx.rotate(nAngle);
+  rCtx.beginPath();
+  rCtx.moveTo(-10, 0);
+  rCtx.lineTo(RADIUS - 34, 0);
+  rCtx.strokeStyle = hot ? '#E8000B' : '#1C69D3';
+  rCtx.lineWidth   = 2.5; rCtx.lineCap = 'round';
+  rCtx.shadowBlur  = 12;
+  rCtx.shadowColor = hot ? '#E8000B' : '#1C69D3';
+  rCtx.stroke();
+  rCtx.restore();
+  rCtx.shadowBlur = 0;
+
+  // center cap
+  rCtx.beginPath();
+  rCtx.arc(CX, CY, 7, 0, Math.PI * 2);
+  rCtx.fillStyle = '#1C69D3'; rCtx.fill();
+}
+
+(function loopRPM() {
+  curRPM += (tgtRPM - curRPM) * 0.042;
+  drawRPM(curRPM);
+  requestAnimationFrame(loopRPM);
+})();
+
+// Auto-animate when in view
+const rpmSeq  = [13.5, 9, 11.5, 6, 13.5, 8, 2, 13.5, 7, 0];
+let rpmIdx    = 0;
+let rpmActive = false;
+
+new IntersectionObserver(entries => {
+  if (!entries[0].isIntersecting || rpmActive) return;
+  rpmActive = true;
+  (function next() {
+    tgtRPM = rpmSeq[rpmIdx++ % rpmSeq.length];
+    setTimeout(next, 900 + Math.random() * 900);
+  })();
+}, { threshold: 0.4 }).observe(rpmC);
+</script>
+</body>
+</html>
